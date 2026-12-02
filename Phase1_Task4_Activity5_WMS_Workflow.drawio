@@ -1,0 +1,99 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="WMS Inbound Workflow" id="0">
+    <mxGraphModel dx="1363" dy="1648" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Supplier / Inbound Shipment Data" vertex="1">
+          <mxGeometry height="55" width="300" x="630" y="-20" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="WMS Data Ingestion" vertex="1">
+          <mxGeometry height="55" width="300" x="630" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-17" edge="1" parent="1" source="validate" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="validate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Validate customs code, quantity and manifest" vertex="1">
+          <mxGeometry height="65" width="300" x="630" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Transmit through ERP inbound API" vertex="1">
+          <mxGeometry height="55" width="300" x="255" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="success" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="ERP acceptance and database update" vertex="1">
+          <mxGeometry height="55" width="300" x="255" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="reconcile" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Inventory reconciliation and audit logging" vertex="1">
+          <mxGeometry height="55" width="300" x="255" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="error" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Log error and quarantine failed record" vertex="1">
+          <mxGeometry height="65" width="280" x="960" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="correct" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Investigate and correct data, schema, zone or API issue" vertex="1">
+          <mxGeometry height="65" width="280" x="960" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Controlled retry and resynchronisation" vertex="1">
+          <mxGeometry height="65" width="280" x="960" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="manual" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Repeated failure: manual audit / dead-letter queue" vertex="1">
+          <mxGeometry height="65" width="280" x="960" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="ingest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="ingest" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="success" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="reconcile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="error" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="correct">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="correct" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="retry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="retry" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;rounded=0;" target="manual" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="controls" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Operational controls: 15-minute database updates | 08:00–18:00 monitoring | carrier contact within 30 minutes | emergency escalation at 4 hours" vertex="1">
+          <mxGeometry height="70" width="930" x="340" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-19" edge="1" parent="1" source="9HWVrYZinfdiPbtpeUPU-1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="api" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#67AB9F;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="YES- VALID" vertex="1">
+          <mxGeometry height="30" width="110" x="350" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-12" edge="1" parent="1" source="9HWVrYZinfdiPbtpeUPU-3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="9HWVrYZinfdiPbtpeUPU-1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-13" edge="1" parent="1" source="9HWVrYZinfdiPbtpeUPU-3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="9HWVrYZinfdiPbtpeUPU-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-3" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#E5CCFF;" value="Date Valid?" vertex="1">
+          <mxGeometry height="120" width="160" x="700" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-16" edge="1" parent="1" source="9HWVrYZinfdiPbtpeUPU-8" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="error" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FF3333;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="NO- INVALID/FAILURE" vertex="1">
+          <mxGeometry height="30" width="190" x="1005" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#666666;align=center;verticalAlign=middle;rounded=0;fontSize=35;fontStyle=1;fontColor=#FFFFFF;" value="WMS Inbound Integration Workflow" vertex="1">
+          <mxGeometry height="70" width="620" x="470" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-21" edge="1" parent="1" source="9HWVrYZinfdiPbtpeUPU-20" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="9HWVrYZinfdiPbtpeUPU-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9HWVrYZinfdiPbtpeUPU-20" parent="1" style="whiteSpace=wrap;html=1;fillColor=#FFF4C3;" value="Check ERP Schema Version and Warehouse Zone" vertex="1">
+          <mxGeometry height="60" width="300" x="630" y="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
