@@ -1,0 +1,164 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Carrier Integration Workflow" id="carrier-workflow">
+    <mxGraphModel dx="3248" dy="1694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="carrier" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Carrier API&lt;br&gt;Tracking Events" vertex="1">
+          <mxGeometry height="75" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="API Gateway&lt;br&gt;Authenticate and Receive" vertex="1">
+          <mxGeometry height="75" x="190" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-2" edge="1" parent="1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="157.5" as="sourcePoint" />
+            <mxPoint x="490" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="validate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Schema Validation&lt;br&gt;Required Fields and Types" vertex="1">
+          <mxGeometry height="75" x="360" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dedupe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Duplicate Check&lt;br&gt;Event ID / Idempotency" vertex="1">
+          <mxGeometry height="75" x="530" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="match" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Shipment Matching&lt;br&gt;WMS Cross-Reference" vertex="1">
+          <mxGeometry height="75" x="700" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="normalize" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Status Normalization&lt;br&gt;Approved Mapping" vertex="1">
+          <mxGeometry height="75" x="870" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ledger" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Event Ledger&lt;br&gt;Store and Audit" vertex="1">
+          <mxGeometry height="75" x="1040" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="wms" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="WMS Update&lt;br&gt;Shipment Visibility" vertex="1">
+          <mxGeometry height="75" x="1210" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="carrier" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="157.5" as="sourcePoint" />
+            <mxPoint x="320" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="570" y="157.5" as="sourcePoint" />
+            <mxPoint x="660" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="157.5" as="sourcePoint" />
+            <mxPoint x="820" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="157.5" as="sourcePoint" />
+            <mxPoint x="1000" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="157.5" as="sourcePoint" />
+            <mxPoint x="1180" y="157.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-7" edge="1" parent="1" source="quarantine" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;" value="">
+          <mxGeometry relative="1" x="-0.7018" as="geometry">
+            <Array as="points">
+              <mxPoint x="438" y="457" />
+              <mxPoint x="830" y="457" />
+            </Array>
+            <mxPoint x="830" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="quarantine" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Quarantine Queue&lt;br&gt;Invalid Schema / Missing Data" vertex="1">
+          <mxGeometry height="85" width="175" x="350" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="reconcile" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Manual Reconciliation&lt;br&gt;Unknown Shipment / Carrier" vertex="1">
+          <mxGeometry height="85" width="175" x="650" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-4" edge="1" parent="1" source="retry" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="dlq" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Retry with Backoff&lt;br&gt;Transient Processing Failure" vertex="1">
+          <mxGeometry height="85" width="175" x="1000" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-6" edge="1" parent="1" source="dlq" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;" value="">
+          <mxGeometry relative="1" x="-0.7057" as="geometry">
+            <Array as="points">
+              <mxPoint x="1298" y="540" />
+            </Array>
+            <mxPoint x="990" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Dead-Letter Queue&lt;br&gt;Persistent Failure and Alert" vertex="1">
+          <mxGeometry height="85" width="175" x="1210" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="duplicate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Duplicate Event&lt;br&gt;No Second WMS Update" vertex="1">
+          <mxGeometry height="75" width="175" x="500" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#456B91;fontSize=12;fontStyle=1;" value="Operations Review&lt;br&gt;Audit and Event Replay" vertex="1">
+          <mxGeometry height="75" width="175" x="800" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" target="quarantine" value="Invalid">
+          <mxGeometry relative="1" x="-0.4633" as="geometry">
+            <mxPoint x="360" y="210" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="match" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" target="reconcile" value="No match">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="dedupe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="wms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" target="retry" value="Update failure">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="reconcile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="audit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="reconcile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=10;" target="audit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="Operational controls: 15-minute synchronization target | 72-hour maximum shipment lead time | 4-hour emergency escalation threshold | 99.5% inventory accuracy target" vertex="1">
+          <mxGeometry height="35" width="950" x="250" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=31;fontStyle=1" value="Carrier API Integration Workflow&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="45" width="890" x="350" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-18" edge="1" parent="1" source="BnxoCoerMCuskl2o66Fm-11" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0.529;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.494;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="BnxoCoerMCuskl2o66Fm-11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="805" y="175.00000000000023" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-size: 13px; font-weight: 700;&quot;&gt;Carriertracking even&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; validation&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; wms update&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; exception management&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="850" x="380" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-13" edge="1" parent="1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=block;endFill=1;entryX=0.388;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="BnxoCoerMCuskl2o66Fm-11" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.6903" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="55" />
+            </Array>
+            <mxPoint x="690" y="55" as="sourcePoint" />
+            <mxPoint x="710" y="35" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BnxoCoerMCuskl2o66Fm-26" edge="1" parent="1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0.647;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="BnxoCoerMCuskl2o66Fm-11" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="910" y="55" as="sourcePoint" />
+            <mxPoint x="940" y="55" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
