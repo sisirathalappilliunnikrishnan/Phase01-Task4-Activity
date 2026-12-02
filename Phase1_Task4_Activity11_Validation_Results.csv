@@ -1,0 +1,18 @@
+file,check,status,affected_count,details
+logistics_cost_to_serve_analysis_dashboard.xlsx,File availability,PASS,0,Found; SHA-256: 0fb95867c532b77dcc27a30936a038ccf279e53a3ae48c92d7469dd0ab7e10b4
+Warehouse_Inventory_Safety_Stock_Threshold_Alert.pdf,File availability,PASS,0,Found; SHA-256: d1be6a5d7cab7f4f28ec16b9e9415c00215ab9afc479b8d945f28cc54c9569b0
+supplier_purchase_order_backlogs.csv,File availability,PASS,0,Found; SHA-256: b6a8abcbf4691db8ec8350bfbd0bee8040e195027b2b6888b899a98fc9cf7e5b
+carrier_service_level_agreements.csv,File availability,PASS,0,Found; SHA-256: f4815841c78e3c041513dbf35fb76096fba95825f74024fc2a55a8a40b7c9967
+supplier_purchase_order_backlogs.csv,Duplicate purchase-order references,PASS,0,Purchase-order references should be unique.
+supplier_purchase_order_backlogs.csv,Requested date before order date,FAIL,26109,Requested delivery date should not precede order placement.
+supplier_purchase_order_backlogs.csv,Missing or unparseable order/delivery dates,WARNING,2750,Dates could not be interpreted or are missing.
+carrier_service_level_agreements.csv,Duplicate SLA procurement references,WARNING,20360,Repeated SLA references require investigation.
+carrier_service_level_agreements.csv,Purchase orders without an SLA reference,WARNING,20360,Count is based on unique purchase-order references.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Duplicate Detail route codes,PASS,0,Route codes should be unique.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Repeated Detail exception ID occurrences,WARNING,1891,Repeated references are flagged; rows are not deleted.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Missing Detail driver safety ratings,WARNING,750,Missing ratings require source-data review.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Missing Exception driver safety ratings,WARNING,750,Missing ratings require source-data review.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Duplicate Exceptions IDs,WARNING,6,Duplicate identifiers require review.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Exception routes missing from Detail,PASS,0,Every exception route should exist in the Detail sheet.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Missing cost component values,WARNING,300,At least one selected cost field is missing.
+logistics_cost_to_serve_analysis_dashboard.xlsx,Cost formula reconciliation,WARNING,14700,Tests a provisional percentage-overhead formula; source formula is unconfirmed.

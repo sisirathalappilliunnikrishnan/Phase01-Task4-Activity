@@ -1,0 +1,89 @@
+PHASE 1 – TASK 4
+REPOSITORY AUDIT SUMMARY
+Audit date: 2026-12-02 13:47
+
+1. PROJECT STRUCTURE
+Project root: C:\Users\sisir\OneDrive\Documents\Phase1_Task4_Activity6_7_9
+
+Folders found:
+- Activity_6
+- Activity_7
+- Activity_9
+- Activity_10
+- Activity_11
+- Activity_12
+- Input_Files
+
+2. ACTIVITY 6 DELIVERABLES
+- Phase1_Task4_Activity6_Inventory_Analysis_Queries.sql
+- Phase1_Task4_Activity6_Inventory_Audit.csv
+
+3. ACTIVITY 7 DELIVERABLES
+- Phase1_Task4_Activity7_Escalation_Template.eml
+
+4. ACTIVITY 9 DELIVERABLES
+- Phase1_Task4_Activity9_API_Integration_Spec.pdf
+- Phase1_Task4_Activity9_Carrier_Integration_Workflow.drawio
+
+5. ACTIVITY 10 DELIVERABLES
+- Phase1_Task4_Activity10_Monthly_Status_Report.pdf
+- Phase1_Task4_Activity10_Management_Presentation.pdf
+
+6. ACTIVITY 11 DELIVERABLES
+- Phase1_Task4_Activity11_Integrity_Validator.py
+- Phase1_Task4_Activity11_Validation_Results.csv
+
+7. ACTIVITY 12
+- Repository audit summary (this document)
+
+8. SOURCE DATA
+- logistics_cost_to_serve_analysis_dashboard.xlsx
+- Warehouse_Inventory_Safety_Stock_Threshold_Alert.pdf
+- supplier_purchase_order_backlogs.csv
+- carrier_service_level_agreements.csv
+- carrier_api_tracking_event_stream.json
+- Carrier_Disruption_Escalation_Management_Guidelines.docx
+- WMS_Warehouse_Inventory_Workflow_Architecture.png
+
+9. VALIDATION FINDINGS
+The automated validator completed successfully and produced:
+- 7 PASS results
+- 9 WARNING results
+- 1 FAIL result
+
+Important findings:
+- 26,109 requested delivery dates precede order dates.
+- 2,750 records contain missing or unparseable dates.
+- 20,360 duplicate SLA procurement-reference occurrences.
+- 20,360 purchase orders lack a matching unique SLA reference.
+- 1,891 repeated exception-ID occurrences in the Detail sheet.
+- 750 missing driver safety ratings in each of the Detail and Exceptions sheets.
+- 6 duplicate exception IDs in the Exceptions sheet.
+- 300 records have missing selected cost components.
+- 14,700 records fail a provisional cost reconciliation test.
+  The cost formula remains unconfirmed and requires Finance review.
+
+10. REPOSITORY CONTROL NOTES
+- The Input_Files folder exists but is empty.
+- Git repository status was not verified because the Git command was unavailable.
+- Source-file SHA-256 checksums were recorded by the validator.
+- No historical checksum baseline is available for comparison.
+- No claim is made that the source files have been independently verified against an external original.
+
+11. DATA LIMITATIONS
+The SKU-level safety-stock CSV was not supplied. Therefore, SKU-level stock-outs,
+stock cover, reorder quantities and safety-stock gaps could not be calculated.
+The reporting month was not specified in the source datasets.
+
+12. AUDIT CONCLUSION
+The project contains the inspected Activity 6, 7, 9, 10 and 11 deliverables.
+The Activity 10 reports and Activity 11 validator outputs are present.
+Significant data-quality findings remain open and should be addressed before
+the operational data is treated as fully reliable.
+
+Recommended next actions:
+1. Review purchase-order date inconsistencies.
+2. Resolve duplicate and unmatched SLA references.
+3. Investigate cost reconciliation differences with Finance.
+4. Complete missing safety-stock source data.
+5. Confirm Git/version-control requirements and initialise a repository if required.
